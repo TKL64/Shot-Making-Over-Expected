@@ -19,3 +19,22 @@ ce qui a du sens pour un modèle de joueur moyen, et le saut disparaît.
 
 lors de l'exécution du modèle random forest en mode rapide, j'ai remarqué que la fatigue pourrait potentiellement biaiser le
 modèle, surtout les minutes jouées avant le tir, puisque ce sont les joueurs étoile qui jouent beaucoup de minutes typiquement.
+
+après la phase de test, le modèle final est le gradient boosting, avec un accuracy de 62.1%. pour déterminer si c'est un bon score,
+pour une prédiction d'un évènement binaire comme la réussite d'un tir de basket, on peut faire la comparaison suivante:
+
+toujours prédire « raté » (référence a)	52.3 %
+modèle 0 : taux par zone	61.9 %
+régression logistique	61.9 %
+forêt aléatoire	62.3 %
+gradient boosting	62.1 %
+
+mon modèle produit donc une amélioration d'environ 10%. de plus, malgré que l'accuracy de mon modèle gradient boosting n'est pas
+particulièrement plus élevé que mes autres modèles, la log loss de ce modèle est meilleure que celle des autres modèles.
+étant donné la nature de mon projet (prédiction de points par tir), il est plus important d'avoir un modèle qui émet des meilleures
+prédictions du nombre de points qu'un modèle qui prédit avec plus d'accuracy la réussite d'un tir.
+
+un tir au basket contient énormément de hasard. même le meilleur tireur de l'histoire de la NBA, stephen curry, a raté environ 57.5%
+des tirs de 3 points qu'il a essayé. sans la distance du défenseur (absente des données publiques), aucun modèle ne peut prédire
+beaucoup mieux le résultat d'un tir individuel. les modèles professionnels qui utilisent les données de suivi optique ne dépassent pas de
+beaucoup ces niveaux non plus.
